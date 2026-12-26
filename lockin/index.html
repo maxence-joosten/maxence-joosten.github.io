@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lockin, a focus tool for Linux: Maxence Joosten</title>
+<meta name="description" content="lockin blocks distracting sites and keeps apps closed while you focus. A Bash tool for Linux, MIT licensed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Doto:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="container mast__inner">
+    <a class="wordmark" href="../" aria-label="Maxence Joosten, home">maxence joosten</a>
+    <nav aria-label="Main">
+      <ul class="mast__links">
+        <li><a href="../homelab/">Homelab</a></li>
+        <li><a href="../rise/">RISE</a></li>
+        <li><a href="../lockin/" aria-current="page">lockin</a></li>
+        <li><a href="../fixes/">Fixes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head page-head--stage" aria-labelledby="page-title">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <h1 id="page-title">lockin</h1>
+      <p class="lead">A Linux focus tool in Bash that blocks sites and closes apps.</p>
+      <dl class="facts facts--stack"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Licence</dt><dd>MIT</dd></div><div><dt>Code</dt><dd><a href="https://github.com/maxence-joosten/lockin">On GitHub</a></dd></div></dl>
+    </div>
+    <div class="page-head__visual">
+      <figure class="demo demo--full">
+          <div class="big-demo" data-slot="lockin" data-kind="product" data-alt="A lockin session in the terminal: questions, sites blocked, an app closed, the countdown">
+            <img src="../img/lockin-session.gif" data-still="../img/lockin-still.png" data-anim="../img/lockin-session.gif" width="900" height="506" alt="A lockin session: 14 domains blocked, an app closed, a 25-minute countdown">
+          </div>
+          <button type="button" class="demo__toggle" data-gif-toggle aria-pressed="false">Pause</button>
+        </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block block--l" aria-labelledby="does-head">
+  <div class="container">
+    <h2 id="does-head" class="block__head">Features</h2>
+    <ul class="rows">
+      <li><h3>Blocks sites</h3><p>System-wide through <code>/etc/hosts</code>, so it works in every browser.</p></li>
+      <li><h3>Closes apps</h3><p>Reopen one during a session and lockin closes it again.</p></li>
+      <li><h3>Pomodoro</h3><p><code>lockin 25/5x4</code> opens everything again during the breaks.</p></li>
+      <li><h3>Stats</h3><p>Time per tag, your streak and a heatmap like GitHub&rsquo;s.</p></li>
+      <li><h3>Cleans up</h3><p>Sites come back after the session, also on ctrl+c or a crash.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block block--l" aria-labelledby="use-head">
+  <div class="container usage">
+    <div class="usage__side">
+      <h2 id="use-head">Usage</h2>
+      <p class="usage__label">Install</p>
+<pre class="code install" tabindex="0" aria-label="Install command"><code>curl -fsSL https://raw.githubusercontent.com/maxence-joosten/lockin/main/install.sh | bash</code></pre>
+      <p class="usage__note">Tab completion comes with it, for bash, fish and zsh.</p>
+    </div>
+    <dl class="cmds">
+      <div><dt><code>lockin</code></dt><dd>Starts a session and asks everything</dd></div>
+      <div><dt><code>lockin 25 -A</code></dt><dd>25 minutes, sites blocked and apps closed</dd></div>
+      <div><dt><code>lockin 25/5x4 -A</code></dt><dd>Four rounds of 25 minutes with 5-minute breaks</dd></div>
+      <div><dt><code>lockin 50 -A -t thesis</code></dt><dd>Tags the session, so stats show time per tag</dd></div>
+      <div><dt><code>lockin add site reddit.com</code></dt><dd>Adds a site to the block list</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="close" id="contact">
+  <div class="container close__inner">
+    <p class="close__line">Looking for an intern, or stuck on your own homelab? Write to me.</p>
+    <ul class="close__links">
+      <li><a href="mailto:maxence.joosten@hotmail.com">maxence.joosten@hotmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/maxence-joosten">LinkedIn</a></li>
+      <li><a href="https://github.com/maxence-joosten">GitHub</a></li>
+    </ul>
+    <p class="close__sign">Maxence Joosten, 2026</p>
+  </div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

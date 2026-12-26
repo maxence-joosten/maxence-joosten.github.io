@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RISE, the ops side: Maxence Joosten</title>
+<meta name="description" content="The CI/CD pipeline, an outage and the security hardening behind RISE, a HOGENT DevOps project on Azure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Doto:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="container mast__inner">
+    <a class="wordmark" href="../" aria-label="Maxence Joosten, home">maxence joosten</a>
+    <nav aria-label="Main">
+      <ul class="mast__links">
+        <li><a href="../homelab/">Homelab</a></li>
+        <li><a href="../rise/" aria-current="page">RISE</a></li>
+        <li><a href="../lockin/">lockin</a></li>
+        <li><a href="../fixes/">Fixes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head page-head--stage" aria-labelledby="page-title">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <h1 id="page-title">RISE, the ops side</h1>
+      <p class="lead">Ops for a KAA Gent app. My part: CI/CD and security.</p>
+      <dl class="facts facts--stack"><div><dt>Year</dt><dd>2026 to 2027</dd></div><div><dt>Team</dt><dd>Four, on the ops side</dd></div><div><dt>Code</dt><dd><a href="https://github.com/maxence-joosten/devops-ops-2627-group-6">On GitHub</a></dd></div></dl>
+    </div>
+    <div class="page-head__visual">
+      <figure class="arch" aria-label="Diagram of RISE: GitHub and users outside, four servers on a Tailscale network">
+        <div class="arch__grid arch__grid--2x">
+          <div class="arch__col"><p class="arch__label">Outside</p><div class="arch__node"><p class="arch__name">GitHub</p><p class="arch__sub">Push webhook</p></div><div class="arch__node"><p class="arch__name">Users</p><p class="arch__sub">Through Cloudflare</p></div><div class="arch__node"><p class="arch__name">Discord</p><p class="arch__sub">Results, alerts</p></div></div>
+          <div class="arch__col arch__col--main arch__col--tailnet"><p class="arch__label">Tailscale network</p><div class="arch__pair"><div class="arch__node"><p class="arch__name">Buildserver</p><p class="arch__sub">Jenkins, Docker, Caddy</p></div><div class="arch__node"><p class="arch__name">Appserver</p><p class="arch__sub">RISE on .NET, Caddy</p></div><div class="arch__node"><p class="arch__name">Database</p><p class="arch__sub">MariaDB</p></div><div class="arch__node"><p class="arch__name">Monitoring</p><p class="arch__sub">Prometheus, Grafana, Loki</p></div></div></div>
+        </div>
+        <figcaption>All four come from the same Ansible playbooks.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block block--l" aria-labelledby="pipe-head">
+  <div class="container">
+    <h2 id="pipe-head" class="block__head">From a push to a deploy</h2>
+    <ol class="steps">
+      <li><h3>Webhook</h3><p>A push starts a build.</p></li>
+      <li><h3>Lint</h3><p><code>dotnet format</code></p></li>
+      <li><h3>Test</h3><p>Testcontainers in Docker.</p></li>
+      <li><h3>Deploy</h3><p><code>rsync</code>, then a restart.</p></li>
+      <li><h3>Report</h3><p>Results to Discord.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="readings" aria-labelledby="incident-head">
+  <div class="container">
+    <h2 id="incident-head" class="block__head">MariaDB outage</h2>
+    <div class="panels incident">
+      <div class="reading-cell reading-cell--lead">
+        <p class="reading">7h45</p>
+        <p class="reading__label">offline, after the kernel killed MariaDB for memory</p>
+        <dl class="record">
+          <div><dt>When</dt><dd class="when"><time datetime="2026-11-25T01:37Z">2026-11-25 01:37 UTC</time></dd></div>
+          <div><dt>Why</dt><dd>No swap on a small VM, and nothing restarted it</dd></div>
+        </dl>
+      </div>
+      <figure class="diff">
+        <figcaption><code>/etc/systemd/system/mariadb.service.d/restart.conf</code></figcaption>
+<pre tabindex="0"><code><span class="ln ln--plus">[Service]</span><span class="ln ln--plus">Restart=always</span><span class="ln ln--plus">RestartSec=5</span><span class="ln"> </span><span class="ln"># swap.yml, on the app and database servers</span><span class="ln ln--plus">swap_size_mb: 2048</span><span class="ln ln--plus">swap_swappiness: '10'</span></code></pre>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block block--l" aria-labelledby="env-head">
+  <div class="container">
+    <div class="head-split">
+      <h2 id="env-head">Same playbooks, two places</h2>
+      <p class="lead">Only the inventory and the group variables differ.</p>
+    </div>
+    <table class="data">
+      <thead><tr><th scope="col"></th><th scope="col">Test</th><th scope="col">Acceptance</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Platform</th><td>Vagrant and VirtualBox on a laptop</td><td>Azure VMs, joined over Tailscale</td></tr>
+        <tr><th scope="row">Branch deployed</th><td><code>main</code></td><td><code>production</code></td></tr>
+        <tr><th scope="row">Build trigger</th><td>By hand</td><td>GitHub webhook, Discord button or by hand</td></tr>
+        <tr><th scope="row">Secrets</th><td>Local files, ignored by git</td><td>Ansible Vault</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block block--l" aria-labelledby="hard-head">
+  <div class="container">
+    <h2 id="hard-head" class="block__head">Hardening</h2>
+    <ul class="rows">
+      <li><h3>CrowdSec</h3><p>An IPS on every server. Bans show up in Discord and Grafana.</p></li>
+      <li><h3>SSH</h3><p>Only over Tailscale, and only with keys.</p></li>
+      <li><h3>Webhook port</h3><p>Open to GitHub&rsquo;s IP ranges and nothing else.</p></li>
+      <li><h3>Updates</h3><p>Automatic, with a reboot after kernel updates.</p></li>
+      <li><h3>Secrets</h3><p>Deploy keys and passwords in Ansible Vault.</p></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="close" id="contact">
+  <div class="container close__inner">
+    <p class="close__line">Looking for an intern, or stuck on your own homelab? Write to me.</p>
+    <ul class="close__links">
+      <li><a href="mailto:maxence.joosten@hotmail.com">maxence.joosten@hotmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/maxence-joosten">LinkedIn</a></li>
+      <li><a href="https://github.com/maxence-joosten">GitHub</a></li>
+    </ul>
+    <p class="close__sign">Maxence Joosten, 2026</p>
+  </div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

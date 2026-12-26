@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab as code: Maxence Joosten</title>
+<meta name="description" content="A Raspberry Pi 5 homelab: what broke, the config changes that fixed it, and the Ansible rebuild.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Doto:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="container mast__inner">
+    <a class="wordmark" href="../" aria-label="Maxence Joosten, home">maxence joosten</a>
+    <nav aria-label="Main">
+      <ul class="mast__links">
+        <li><a href="../homelab/" aria-current="page">Homelab</a></li>
+        <li><a href="../rise/">RISE</a></li>
+        <li><a href="../lockin/">lockin</a></li>
+        <li><a href="../fixes/">Fixes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head page-head--stage" aria-labelledby="page-title">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <h1 id="page-title">Homelab as code</h1>
+      <p class="lead">A Raspberry Pi 5 running my media and home services.</p>
+      <dl class="facts facts--stack"><div><dt>Status</dt><dd>Rebuild in progress</dd></div><div><dt>Since</dt><dd>2023</dd></div><div><dt>Code</dt><dd><a href="https://github.com/maxence-joosten/homelab">On GitHub</a></dd></div></dl>
+    </div>
+    <div class="page-head__visual">
+      <figure class="arch" aria-label="Diagram of the homelab: access, the Pi and its storage">
+        <div class="arch__grid arch__grid--3">
+          <div class="arch__col"><p class="arch__label">Way in</p><div class="arch__node"><p class="arch__name">Tailscale</p><p class="arch__sub">Remote access</p></div><div class="arch__node"><p class="arch__name">ntfy</p><p class="arch__sub">Alerts to my phone</p></div></div>
+          <div class="arch__col arch__col--main"><p class="arch__label">Raspberry Pi 5, 8&nbsp;GB</p><div class="arch__node"><p class="arch__name">Media</p><p class="arch__sub">Jellyfin, Jellyseerr, Kavita</p></div><div class="arch__node"><p class="arch__name">Downloads</p><p class="arch__sub">The arr stack, qBittorrent</p></div><div class="arch__node"><p class="arch__name">Guards</p><p class="arch__sub">UPS, disk and SMART</p></div></div>
+          <div class="arch__col"><p class="arch__label">Storage</p><div class="arch__node"><p class="arch__name">Samsung T7 SSD</p><p class="arch__sub">1.8&nbsp;TB</p></div><div class="arch__node"><p class="arch__name">Toshiba HDD</p><p class="arch__sub">1&nbsp;TB</p></div><div class="arch__node"><p class="arch__name">mergerfs pool</p><p class="arch__sub">2.0&nbsp;TB</p></div></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block block--l about" aria-labelledby="why-head">
+  <div class="container about__grid">
+    <h2 id="why-head">Why I built it</h2>
+    <div class="why">
+      <p>I was sick and tired of paying for a pile of streaming subscriptions that still lack basic features. Netflix has a ton of shows, but often no proper Dutch or even English subtitles, which kinda ruins anime. Now Jellyfin plays our own films and series, and Bazarr finds the subtitles.</p>
+      <p>Ad blocking was the other reason, for devices that can&rsquo;t install an adblocker themselves. Pi-hole used to do that. AdGuard Home is taking over next.</p>
+      <p>Later I added Syncthing, which syncs my course slides between my laptop and my e-reader. That way I can take notes on the slides during lectures.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block block--l" aria-labelledby="lessons-head">
+  <div class="container">
+    <h2 id="lessons-head" class="block__head">Fixes</h2>
+    <div class="switch" data-switch>
+      <div class="tabs" role="tablist" aria-label="Lessons from the homelab">
+        <button type="button" role="tab" id="t-boot" aria-controls="p-boot" aria-selected="true">Boot hang</button>
+        <button type="button" role="tab" id="t-sd" aria-controls="p-sd" aria-selected="false">SD card errors</button>
+        <button type="button" role="tab" id="t-disk" aria-controls="p-disk" aria-selected="false">Full disk</button>
+        <button type="button" role="tab" id="t-power" aria-controls="p-power" aria-selected="false">Power cuts</button>
+      </div>
+
+      <div class="panels lesson" role="tabpanel" id="p-boot" aria-labelledby="t-boot">
+        <div class="lesson__text">
+          <h3>A slow disk could stop the boot</h3>
+          <p>No <code>nofail</code> on the USB disks: one late disk meant emergency mode.</p>
+          <p class="lesson__result">Now it boots anyway, within 15 seconds.</p>
+        </div>
+        <figure class="diff">
+          <figcaption><code>/etc/fstab</code></figcaption>
+<pre><code><span class="ln ln--minus">UUID=… /mnt/toshiba_external/Media ext4 defaults 0 2</span><span class="ln ln--plus">UUID=… /mnt/toshiba_external/Media ext4 defaults,nofail,x-systemd.device-timeout=15s 0 2</span></code></pre>
+        </figure>
+      </div>
+
+      <div class="panels lesson" role="tabpanel" id="p-sd" aria-labelledby="t-sd">
+        <div class="lesson__text">
+          <h3>The SD card kept resetting</h3>
+          <p>For months the kernel logged <code>mmc0: running CQE recovery</code>.</p>
+          <p class="lesson__result">Command queueing is off since 23 December.</p>
+        </div>
+        <figure class="diff">
+          <figcaption><code>/boot/firmware/config.txt</code></figcaption>
+<pre><code><span class="ln">dtparam=cooling_fan=on</span><span class="ln ln--plus"># SD card CQE errors (mmc0: running CQE recovery)</span><span class="ln ln--plus">dtparam=sd_cqe=off</span></code></pre>
+        </figure>
+      </div>
+
+      <div class="panels lesson" role="tabpanel" id="p-disk" aria-labelledby="t-disk">
+        <div class="lesson__text">
+          <h3>Radarr filled the config disk</h3>
+          <p>49&nbsp;GB remuxes left zero bytes free and broke the databases.</p>
+          <p class="lesson__result">Torrents now pause before a disk fills up.</p>
+        </div>
+        <figure class="diff">
+          <figcaption><code>/etc/default/disk-guard</code></figcaption>
+<pre><code><span class="ln ln--plus"># mountpoint:min_free_GB</span><span class="ln ln--plus">GUARDS="/mnt/toshiba_external/Extra:25 /mnt/toshiba_external/Media:15"</span><span class="ln ln--plus">RESUME_MARGIN=10</span></code></pre>
+        </figure>
+      </div>
+
+      <div class="panels lesson" role="tabpanel" id="p-power" aria-labelledby="t-power">
+        <div class="lesson__text">
+          <h3>The UPS cannot tell the Pi anything</h3>
+          <p>No data port, so two repeaters off the UPS act as the power sensor.</p>
+          <p class="lesson__result">After 15 minutes without them, the Pi goes into safe mode.</p>
+        </div>
+        <figure class="diff">
+          <figcaption><code>/etc/default/ups-watchdog</code></figcaption>
+<pre><code><span class="ln ln--plus">SENSORS="192.168.1.51 192.168.1.4"</span><span class="ln ln--plus">CHECK_INTERVAL=30</span><span class="ln ln--plus">ALERT_AFTER=180</span><span class="ln ln--plus">SAFE_MODE_AFTER=900</span></code></pre>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="readings" aria-labelledby="reading-head">
+  <div class="container">
+    <h2 id="reading-head" class="visually-hidden">SD card cleanup</h2>
+    <div class="panels readings__grid">
+      <div class="reading-cell reading-cell--lead">
+        <p class="reading__was"><s>89%</s></p>
+        <p class="reading">48%</p>
+        <p class="reading__label">of the SD card in use, after the cleanup</p>
+        <dl class="record">
+          <div><dt>When</dt><dd class="when"><time datetime="2026-12-23">2026-12-23</time></dd></div>
+          <div><dt>Why</dt><dd>8.5&nbsp;GB of old images removed, the journal capped at 300&nbsp;MB</dd></div>
+        </dl>
+      </div>
+      <div class="reading-cell">
+        <p class="reading reading--s">0</p>
+        <p class="reading__label">ports forwarded. Remote access runs over Tailscale.</p>
+      </div>
+      <div class="reading-cell">
+        <p class="reading reading--s">2.0&nbsp;TB</p>
+        <p class="reading__label">media pool, two disks merged with mergerfs</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block block--l" aria-labelledby="stack-head">
+  <div class="container">
+    <div class="head-split">
+      <h2 id="stack-head">Services</h2>
+      <p class="lead">Eleven containers today, all behind Tailscale.</p>
+    </div>
+    <table class="data">
+      <thead><tr><th scope="col">Service</th><th scope="col">Role</th><th scope="col">Group</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Jellyfin</th><td>Films and series for the whole family, all direct play</td><td>Media</td></tr>
+        <tr><th scope="row">Jellyseerr</th><td>Requests for new films and series</td><td>Media</td></tr>
+        <tr><th scope="row">Kavita</th><td>A reading server for comics and books</td><td>Media</td></tr>
+        <tr><th scope="row">Radarr, Sonarr</th><td>Find films and episodes, 1080p and small</td><td>Downloads</td></tr>
+        <tr><th scope="row">Prowlarr, FlareSolverr</th><td>Indexer management, with a Cloudflare solver</td><td>Downloads</td></tr>
+        <tr><th scope="row">Bazarr</th><td>Subtitles</td><td>Downloads</td></tr>
+        <tr><th scope="row">qBittorrent</th><td>Downloads to their own partition</td><td>Downloads</td></tr>
+        <tr><th scope="row">ntfy</th><td>Push alerts to my phone</td><td>Ops</td></tr>
+        <tr><th scope="row">Portainer</th><td>Stacks, until Podman replaces it</td><td>Ops</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block block--l" aria-labelledby="state-head">
+  <div class="container">
+    <h2 id="state-head" class="block__head">Status</h2>
+    <div class="two-col">
+      <div>
+        <h3>Running now</h3>
+        <ul class="plain">
+          <li>Jellyfin, the arr stack and ntfy in Docker</li>
+          <li>Two disks pooled with mergerfs</li>
+          <li>SSH keys only, Tailscale for remote access</li>
+          <li>Every alert goes to ntfy</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Next</h3>
+        <ul class="plain">
+          <li>Ansible roles, written but not rolled out</li>
+          <li>Rootless Podman with Quadlets instead of Docker</li>
+          <li>Caddy with HTTPS and CrowdSec</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="close" id="contact">
+  <div class="container close__inner">
+    <p class="close__line">Looking for an intern, or stuck on your own homelab? Write to me.</p>
+    <ul class="close__links">
+      <li><a href="mailto:maxence.joosten@hotmail.com">maxence.joosten@hotmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/maxence-joosten">LinkedIn</a></li>
+      <li><a href="https://github.com/maxence-joosten">GitHub</a></li>
+    </ul>
+    <p class="close__sign">Maxence Joosten, 2026</p>
+  </div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

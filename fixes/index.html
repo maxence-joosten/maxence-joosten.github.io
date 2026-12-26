@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixes: Maxence Joosten</title>
+<meta name="description" content="What broke in my homelab, my school projects and lockin, why it broke, and the change that fixed it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Doto:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="container mast__inner">
+    <a class="wordmark" href="../" aria-label="Maxence Joosten, home">maxence joosten</a>
+    <nav aria-label="Main">
+      <ul class="mast__links">
+        <li><a href="../homelab/">Homelab</a></li>
+        <li><a href="../rise/">RISE</a></li>
+        <li><a href="../lockin/">lockin</a></li>
+        <li><a href="../fixes/" aria-current="page">Fixes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head" aria-labelledby="page-title">
+  <div class="container page-head__inner">
+    <h1 id="page-title">Fixes</h1>
+    <p class="lead">What broke, why it broke, and how I fixed it. Newest first.</p>
+    <dl class="facts">
+      <div><dt>Fixes</dt><dd>14</dd></div>
+      <div><dt>Projects</dt><dd>Homelab, RISE, lockin</dd></div>
+      <div><dt>Latest</dt><dd class="when"><time datetime="2026-12-26">2026-12-26</time></dd></div>
+      <div><dt>Code</dt><dd>Each fix links its commit</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="block block--l" aria-labelledby="list-head">
+  <div class="container journal">
+    <nav class="journal__nav" aria-labelledby="list-head">
+      <div class="panels fixlog__panel">
+        <h2 id="list-head" class="fixlog__head">All fixes</h2>
+        <ol class="trail trail--compact">
+          <li><a href="#power-alert"><time class="when" datetime="2026-12-26">2026-12-26</time><span class="trail__what">The power alert waits three minutes</span><span class="trail__where">Homelab</span></a></li>
+          <li><a href="#open-connections"><time class="when" datetime="2026-12-24">2026-12-24</time><span class="trail__what">Blocked sites kept loading after a break</span><span class="trail__where">lockin</span></a></li>
+          <li><a href="#disk-guard"><time class="when" datetime="2026-12-24">2026-12-24</time><span class="trail__what">Torrents pause before a disk fills up</span><span class="trail__where">Homelab</span></a></li>
+          <li><a href="#smart"><time class="when" datetime="2026-12-24">2026-12-24</time><span class="trail__what">Disk health alerts on my phone</span><span class="trail__where">Homelab</span></a></li>
+          <li><a href="#nofail"><time class="when" datetime="2026-12-23">2026-12-23</time><span class="trail__what">A missing USB disk no longer stops the boot</span><span class="trail__where">Homelab</span></a></li>
+          <li><a href="#sd-card"><time class="when" datetime="2026-12-23">2026-12-23</time><span class="trail__what">The SD card kept resetting</span><span class="trail__where">Homelab</span></a></li>
+          <li><a href="#ups"><time class="when" datetime="2026-12-23">2026-12-23</time><span class="trail__what">Power cuts detected without a UPS data port</span><span class="trail__where">Homelab</span></a></li>
+          <li><a href="#webhook"><time class="when" datetime="2026-12-16">2026-12-16</time><span class="trail__what">The build webhook died with every Jenkins restart</span><span class="trail__where">RISE</span></a></li>
+          <li><a href="#ipv6"><time class="when" datetime="2026-12-12">2026-12-12</time><span class="trail__what">Sites were only blocked over IPv4</span><span class="trail__where">lockin</span></a></li>
+          <li><a href="#bouncer"><time class="when" datetime="2026-12-11">2026-12-11</time><span class="trail__what">The CrowdSec bouncer failed on new servers</span><span class="trail__where">RISE</span></a></li>
+          <li><a href="#cloudflare"><time class="when" datetime="2026-12-10">2026-12-10</time><span class="trail__what">CrowdSec would have banned Cloudflare</span><span class="trail__where">RISE</span></a></li>
+          <li><a href="#app-matching"><time class="when" datetime="2026-12-07">2026-12-07</time><span class="trail__what">lockin closed my notes about Steam</span><span class="trail__where">lockin</span></a></li>
+          <li><a href="#mariadb"><time class="when" datetime="2026-11-25">2026-11-25</time><span class="trail__what">MariaDB was down for almost eight hours</span><span class="trail__where">RISE</span></a></li>
+          <li><a href="#jdk"><time class="when" datetime="2026-11-20">2026-11-20</time><span class="trail__what">Every build failed after a Java update</span><span class="trail__where">RISE</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <div class="journal__entries">
+
+      <article class="entry" id="power-alert" aria-labelledby="power-alert-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-26">2026-12-26</time><span>Homelab</span><a href="https://github.com/maxence-joosten/homelab/commit/bba7096">Commit bba7096</a></p>
+        <h2 id="power-alert-head">The power alert waits three minutes</h2>
+        <p>When I change a Wi-Fi setting on the router, it restarts its radio. The Pi uses two repeaters as a power sensor, so they dropped off for about a minute and my phone told me the power was out. It wasn&rsquo;t.</p>
+        <p>The watchdog sent the alert after one missed check. A real power cut takes way longer than a router restart, so waiting a few minutes costs nothing.</p>
+        <figure class="diff">
+          <figcaption><code>/etc/default/ups-watchdog</code></figcaption>
+<pre tabindex="0"><code><span class="ln">CHECK_INTERVAL=30</span><span class="ln ln--plus"># Wait 3 minutes before the "power outage?" alert</span><span class="ln ln--plus">ALERT_AFTER=180</span><span class="ln">SAFE_MODE_AFTER=900</span></code></pre>
+        </figure>
+        <p class="entry__result">Short drops only show up in the log now. Safe mode still kicks in after 15 minutes.</p>
+      </article>
+
+      <article class="entry" id="open-connections" aria-labelledby="open-connections-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-24">2026-12-24</time><span>lockin</span><a href="https://github.com/maxence-joosten/lockin/commit/c583037">Commit c583037</a></p>
+        <h2 id="open-connections-head">Blocked sites kept loading after a break</h2>
+        <p>lockin blocks sites through <code>/etc/hosts</code>. In pomodoro mode they unlock during a break and lock again after it. Except a tab I opened during the break just kept working.</p>
+        <p>Turns out <code>/etc/hosts</code> only matters for new lookups. The browser already had a connection open and kept using it, and on top of that it caches DNS for about two minutes.</p>
+        <figure class="diff">
+          <figcaption><code>lockin</code></figcaption>
+<pre tabindex="0"><code><span class="ln">  flush_dns</span><span class="ln ln--plus">  _drop_browser_connections</span><span class="ln ln--plus">  # browsers cache DNS for ~2 min: sweep again after that</span><span class="ln ln--plus">  ( sleep "$RESWEEP_DELAY"</span><span class="ln ln--plus">    grep -q "$BLOCK_MARKER" "$HOSTS_FILE" &amp;&amp; _drop_browser_connections</span><span class="ln ln--plus">  ) &amp;</span><span class="ln"> </span><span class="ln ln--plus">  sudo ss -K -tun state established "( dport = :443 or dport = :80 ) and ( $filter )"</span></code></pre>
+        </figure>
+        <p class="entry__result">When the block goes in, lockin now resets the browser&rsquo;s open web connections, and does it again two minutes later. The tests fake <code>ss</code>, so running them never cuts a real connection.</p>
+      </article>
+
+      <article class="entry" id="disk-guard" aria-labelledby="disk-guard-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-24">2026-12-24</time><span>Homelab</span><a href="https://github.com/maxence-joosten/homelab/commit/2dfbcc5">Commit 2dfbcc5</a></p>
+        <h2 id="disk-guard-head">Torrents pause before a disk fills up</h2>
+        <p>Radarr grabbed a few 1080p remuxes of 35 to 49&nbsp;GB each. They downloaded to the same partition as the app configs, and that partition filled up to the very last byte. Radarr and Sonarr started throwing SQLite &ldquo;disk I/O error&rdquo;.</p>
+        <p>Nothing was keeping an eye on the free space, and the downloads shared a partition with the databases. Bad combo.</p>
+        <p>I moved the downloads to their own partition and capped films at about 8&nbsp;GB in Radarr. Then I wrote disk-guard. It pauses running torrents when a disk drops under its limit, and resumes them when there&rsquo;s room again.</p>
+        <figure class="diff">
+          <figcaption><code>/etc/default/disk-guard</code></figcaption>
+<pre tabindex="0"><code><span class="ln ln--plus"># mountpoint:min_free_GB</span><span class="ln ln--plus">GUARDS="/mnt/toshiba_external/Extra:25 /mnt/toshiba_external/Media:15"</span><span class="ln ln--plus">RESUME_MARGIN=10</span></code></pre>
+        </figure>
+        <p class="entry__result">A full disk now means paused torrents and a message on my phone, instead of broken databases.</p>
+      </article>
+
+      <article class="entry" id="smart" aria-labelledby="smart-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-24">2026-12-24</time><span>Homelab</span><a href="https://github.com/maxence-joosten/homelab/commit/8099493">Commit 8099493</a></p>
+        <h2 id="smart-head">Disk health alerts on my phone</h2>
+        <p>Everything runs on two USB disks, and one of them is a hard drive with more than 18,000 hours on it. If it started dying, I would only find out once it was already dead.</p>
+        <p>smartd now keeps an eye on both. The hard drive runs a short self-test every Sunday and a long one on the first of the month. Errors and high temperatures get sent to my phone through ntfy.</p>
+        <figure class="diff">
+          <figcaption><code>/etc/smartd.conf</code></figcaption>
+<pre tabindex="0"><code><span class="ln ln--plus"># short test Sundays 03:00, long test the 1st at 04:00, alert at 60 °C</span><span class="ln ln--plus">/dev/disk/by-id/usb-TOSHIBA_… -d sat -a -s (S/../../7/03|L/../01/./04) -W 4,50,60 -M exec /usr/local/sbin/smartd-ntfy</span></code></pre>
+        </figure>
+        <p class="entry__result">Both disks passed the first check. The hard drive has no reallocated sectors, so it&rsquo;s fine for now.</p>
+      </article>
+
+      <article class="entry" id="nofail" aria-labelledby="nofail-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-23">2026-12-23</time><span>Homelab</span><a href="../homelab/#lessons-head">On the homelab page</a></p>
+        <h2 id="nofail-head">A missing USB disk no longer stops the boot</h2>
+        <p>The USB disks were in <code>/etc/fstab</code> without <code>nofail</code>. If one of them was slow to spin up, or wasn&rsquo;t plugged in, systemd gave up and dropped into emergency mode. On a Pi without a screen, that just looks like it&rsquo;s dead.</p>
+        <p>I added <code>nofail</code> with a 15-second timeout. Docker also waits for the disks now, so no container writes into an empty folder by accident.</p>
+        <figure class="diff">
+          <figcaption><code>/etc/fstab</code></figcaption>
+<pre tabindex="0"><code><span class="ln ln--minus">UUID=… /mnt/toshiba_external/Media ext4 defaults 0 2</span><span class="ln ln--plus">UUID=… /mnt/toshiba_external/Media ext4 defaults,nofail,x-systemd.device-timeout=15s 0 2</span></code></pre>
+        </figure>
+        <p class="entry__result">The Pi boots with or without its disks, at most 15 seconds later.</p>
+      </article>
+
+      <article class="entry" id="sd-card" aria-labelledby="sd-card-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-23">2026-12-23</time><span>Homelab</span><a href="../homelab/#lessons-head">On the homelab page</a></p>
+        <h2 id="sd-card-head">The SD card kept resetting</h2>
+        <p>From June to November the kernel kept logging <code>mmc0: running CQE recovery</code>, and every now and then the Pi crashed without leaving a kernel panic in the journal.</p>
+        <p>CQE is the command queue of the SD card interface. Not every card handles it well on the Pi 5, and every recovery freezes the disk for a moment.</p>
+        <figure class="diff">
+          <figcaption><code>/boot/firmware/config.txt</code></figcaption>
+<pre tabindex="0"><code><span class="ln">dtparam=cooling_fan=on</span><span class="ln ln--plus"># SD card CQE errors (mmc0: running CQE recovery)</span><span class="ln ln--plus">dtparam=sd_cqe=off</span></code></pre>
+        </figure>
+        <p class="entry__result">No CQE errors since. The SD card is still the weak spot though, so the rebuild moves the system to an NVMe drive.</p>
+      </article>
+
+      <article class="entry" id="ups" aria-labelledby="ups-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-23">2026-12-23</time><span>Homelab</span><a href="https://github.com/maxence-joosten/homelab/tree/main/pi/scripts/ups-watchdog">Code on GitHub</a></p>
+        <h2 id="ups-head">Power cuts detected without a UPS data port</h2>
+        <p>My UPS keeps the Pi and the router running when the power goes out, but it has no USB or data port. So the Pi has no way of knowing, and would just keep going until the battery dies, maybe in the middle of a write.</p>
+        <p>Two Wi-Fi repeaters in other rooms aren&rsquo;t on the UPS. If neither of them answers a ping, the power is out. Simple, but it works.</p>
+        <figure class="diff">
+          <figcaption><code>/etc/default/ups-watchdog</code></figcaption>
+<pre tabindex="0"><code><span class="ln ln--plus">SENSORS="192.168.1.51 192.168.1.4"</span><span class="ln ln--plus">CHECK_INTERVAL=30</span><span class="ln ln--plus">SAFE_MODE_AFTER=900</span></code></pre>
+        </figure>
+        <p class="entry__result">After 15 minutes without power, the Pi stops its containers and unmounts the disks. When the repeaters come back, it mounts everything and starts up again.</p>
+      </article>
+
+      <article class="entry" id="webhook" aria-labelledby="webhook-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-16">2026-12-16</time><span>RISE</span><a href="https://github.com/maxence-joosten/devops-ops-2627-group-6/commit/ff6cfb6">Commit ff6cfb6</a></p>
+        <h2 id="webhook-head">The build webhook died with every Jenkins restart</h2>
+        <p>A push to <code>main</code> or <code>production</code> should start a build. After a Jenkins restart, pushes just did nothing, until someone started a build by hand once.</p>
+        <p>The webhook trigger was only in the Jenkinsfile, and Jenkins only reads that file during a build. On every restart, Configuration as Code rebuilt the job without the trigger.</p>
+        <figure class="diff">
+          <figcaption><code>src/ansible/site.yml</code>, the job in JCasC</figcaption>
+<pre tabindex="0"><code><span class="ln">pipelineJob('RISE-CI-CD') {</span><span class="ln ln--plus">  properties { pipelineTriggers { triggers { genericTrigger {</span><span class="ln ln--plus">    genericVariables { genericVariable { key('PUSHED_REF'); value('$.ref') } }</span><span class="ln ln--plus">    regexpFilterText('$PUSHED_REF')</span><span class="ln ln--plus">    regexpFilterExpression('^refs/heads/(main|production)$')</span><span class="ln ln--plus">  } } } }</span></code></pre>
+        </figure>
+        <p class="entry__result">The trigger is part of the job definition now, so a restart can&rsquo;t remove it anymore.</p>
+      </article>
+
+      <article class="entry" id="ipv6" aria-labelledby="ipv6-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-12">2026-12-12</time><span>lockin</span><a href="https://github.com/maxence-joosten/lockin/commit/adf4746">Commit adf4746</a></p>
+        <h2 id="ipv6-head">Sites were only blocked over IPv4</h2>
+        <p>Every blocked site got an IPv4 entry in <code>/etc/hosts</code>, but no IPv6 one. So an IPv6 lookup could still find the real address.</p>
+        <p>While testing that, I found a second problem. Closing the terminal sends <code>SIGHUP</code>, and lockin didn&rsquo;t catch it, so the sites stayed blocked after the window was already gone.</p>
+        <figure class="diff">
+          <figcaption><code>lockin</code></figcaption>
+<pre tabindex="0"><code><span class="ln">  echo "127.0.0.1  $host"</span><span class="ln ln--plus">  echo "::1        $host"</span><span class="ln"> </span><span class="ln ln--minus">trap '_cleanup' SIGINT SIGTERM</span><span class="ln ln--plus">trap '_cleanup' SIGINT SIGTERM SIGHUP</span></code></pre>
+        </figure>
+        <p class="entry__result">Both IPv4 and IPv6 are blocked now, and closing the terminal ends the session properly.</p>
+      </article>
+
+      <article class="entry" id="bouncer" aria-labelledby="bouncer-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-11">2026-12-11</time><span>RISE</span><a href="https://github.com/maxence-joosten/devops-ops-2627-group-6/commit/765341e">Commit 765341e</a></p>
+        <h2 id="bouncer-head">The CrowdSec bouncer failed on new servers</h2>
+        <p>On a fresh <code>vagrant up</code>, the playbook kept failing while installing the CrowdSec firewall bouncer.</p>
+        <p>The bouncer needs CrowdSec&rsquo;s local API when it installs. Both packages were installed in the same task, and right after installing CrowdSec, that API isn&rsquo;t always up yet.</p>
+        <figure class="diff">
+          <figcaption><code>src/ansible/crowdsec.yml</code></figcaption>
+<pre tabindex="0"><code><span class="ln ln--plus">- name: Wait for CrowdSec local API</span><span class="ln ln--plus">  command: cscli lapi status</span><span class="ln ln--plus">  register: lapi_ready</span><span class="ln ln--plus">  until: lapi_ready.rc == 0</span><span class="ln ln--plus">  retries: 12</span><span class="ln ln--plus">  delay: 5</span></code></pre>
+        </figure>
+        <p class="entry__result">CrowdSec and the bouncer now install in two steps, and the playbook waits up to a minute in between.</p>
+      </article>
+
+      <article class="entry" id="cloudflare" aria-labelledby="cloudflare-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-10">2026-12-10</time><span>RISE</span><a href="https://github.com/maxence-joosten/devops-ops-2627-group-6/commit/62138fe">Commit 62138fe</a></p>
+        <h2 id="cloudflare-head">CrowdSec would have banned Cloudflare</h2>
+        <p>The app sits behind Cloudflare&rsquo;s proxy. That means Caddy saw every visitor as a Cloudflare address, and so did CrowdSec. One bad visitor could get a Cloudflare IP banned, and with it everyone else coming through that same address.</p>
+        <p>Caddy now trusts Cloudflare&rsquo;s ranges and logs the real visitor from the <code>Cf-Connecting-Ip</code> header. CrowdSec also whitelists those ranges, just in case a log line slips through without it.</p>
+        <figure class="diff">
+          <figcaption><code>src/ansible/templates/Caddyfile.j2</code></figcaption>
+<pre tabindex="0"><code><span class="ln ln--plus">servers {</span><span class="ln ln--plus">    trusted_proxies static 173.245.48.0/20 103.21.244.0/22 … 2c0f:f248::/32</span><span class="ln ln--plus">    client_ip_headers Cf-Connecting-Ip</span><span class="ln ln--plus">}</span></code></pre>
+        </figure>
+        <p class="entry__result">Bans now hit the actual visitor. The same day I also made sure Jenkins&rsquo; 403 answers on expired sessions stopped counting as attacks.</p>
+      </article>
+
+      <article class="entry" id="app-matching" aria-labelledby="app-matching-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-07">2026-12-07</time><span>lockin</span><a href="https://github.com/maxence-joosten/lockin/commit/61ff9a2">Commit 61ff9a2</a></p>
+        <h2 id="app-matching-head">lockin closed my notes about Steam</h2>
+        <p>lockin closed apps with <code>pkill -f</code>, which matches anywhere in the command line. So blocking Steam also killed <code>vim steam-notes.md</code>. Not ideal when you&rsquo;re trying to study.</p>
+        <p>Apps now match on the process name or the program path. For Electron, Node, Python and Java it also checks the script they run, so Vesktop still gets caught. Plain arguments don&rsquo;t count anymore.</p>
+        <figure class="diff">
+          <figcaption><code>lockin</code></figcaption>
+<pre tabindex="0"><code><span class="ln ln--minus">pkill -15 -f "$app"</span><span class="ln ln--plus">pgrep -i -u "$UID" -- "$re"</span><span class="ln ln--plus">pgrep -i -f -u "$UID" -- "^[^ ]*${re}|^[^ ]*(electron|node|python|java)[^ ]* +[^ ]*${re}"</span></code></pre>
+        </figure>
+        <p class="entry__result">My notes stay open. Steam and its games still close.</p>
+      </article>
+
+      <article class="entry" id="mariadb" aria-labelledby="mariadb-head">
+        <p class="entry__meta"><time class="when" datetime="2026-11-25">2026-11-25</time><span>RISE</span><a href="../rise/#incident-head">On the RISE page</a></p>
+        <h2 id="mariadb-head">MariaDB was down for almost eight hours</h2>
+        <p>At 01:37 UTC, the kernel&rsquo;s OOM killer stopped MariaDB on the database server. The app was offline for 7 hours and 45 minutes.</p>
+        <p>The VM was small and had no swap, so one memory spike was enough for a kill. And after that, nothing started MariaDB again.</p>
+        <figure class="diff">
+          <figcaption><code>/etc/systemd/system/mariadb.service.d/restart.conf</code></figcaption>
+<pre tabindex="0"><code><span class="ln ln--plus">[Service]</span><span class="ln ln--plus">Restart=always</span><span class="ln ln--plus">RestartSec=5</span><span class="ln"> </span><span class="ln"># swap.yml, on the app and database servers</span><span class="ln ln--plus">swap_size_mb: 2048</span><span class="ln ln--plus">swap_swappiness: '10'</span></code></pre>
+        </figure>
+        <p class="entry__result">The app and database servers have swap now, and systemd restarts MariaDB and the app within seconds.</p>
+      </article>
+
+      <article class="entry" id="jdk" aria-labelledby="jdk-head">
+        <p class="entry__meta"><time class="when" datetime="2026-11-20">2026-11-20</time><span>RISE</span><a href="https://github.com/maxence-joosten/devops-ops-2627-group-6/commit/b62ef91">Commit b62ef91</a></p>
+        <h2 id="jdk-head">Every build failed after a Java update</h2>
+        <p>On 11 and 20 November, every build suddenly failed with <code>Failed to exec spawn helper</code>.</p>
+        <p>Unattended upgrades had replaced the JDK while Jenkins was still running. The JVM kept pointing at files that no longer existed, until Jenkins restarted.</p>
+        <p>I didn&rsquo;t want to turn off the automatic security updates. Instead, a systemd timer checks every ten minutes whether Jenkins is still using deleted JDK files, and restarts it if no build is running.</p>
+        <figure class="diff">
+          <figcaption><code>/usr/local/sbin/jenkins-restart-after-jdk-upgrade.sh</code></figcaption>
+<pre tabindex="0"><code><span class="ln ln--plus">grep -qE '/usr/lib/jvm/.*\(deleted\)' "/proc/$PID/maps" || exit 0</span><span class="ln ln--plus"># any jenkins process other than the JVM itself = a build is running</span><span class="ln ln--plus">if pgrep -u jenkins | grep -qvx "$PID"; then</span><span class="ln ln--plus">  exit 0  # try again in ten minutes</span><span class="ln ln--plus">fi</span><span class="ln ln--plus">systemctl restart jenkins</span></code></pre>
+        </figure>
+        <p class="entry__result">Updates still install by themselves, and the builds keep working after them.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="close" id="contact">
+  <div class="container close__inner">
+    <p class="close__line">Looking for an intern, or stuck on your own homelab? Write to me.</p>
+    <ul class="close__links">
+      <li><a href="mailto:maxence.joosten@hotmail.com">maxence.joosten@hotmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/maxence-joosten">LinkedIn</a></li>
+      <li><a href="https://github.com/maxence-joosten">GitHub</a></li>
+    </ul>
+    <p class="close__sign">Maxence Joosten, 2026</p>
+  </div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

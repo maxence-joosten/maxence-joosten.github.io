@@ -1,0 +1,98 @@
+{
+  "_readme": "Fixes written by hand. Add one here and write it up in fixes/index.html, then run: node scripts/fixlog.mjs. The newest four are shown on the home page.",
+  "fixes": [
+    {
+      "date": "2026-12-26",
+      "title": "The power alert waits three minutes",
+      "where": "Homelab",
+      "href": "fixes/#power-alert",
+      "plus": [
+        "ALERT_AFTER=180"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Blocked sites kept loading after a break",
+      "where": "lockin",
+      "href": "fixes/#open-connections"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Torrents pause before a disk fills up",
+      "where": "Homelab",
+      "href": "fixes/#disk-guard"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Disk health alerts on my phone",
+      "where": "Homelab",
+      "href": "fixes/#smart"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "A missing USB disk no longer stops the boot",
+      "where": "Homelab",
+      "href": "fixes/#nofail",
+      "minus": [
+        "… ext4 defaults 0 2"
+      ],
+      "plus": [
+        "… ext4 defaults,nofail,x-systemd.device-timeout=15s 0 2"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The SD card kept resetting",
+      "where": "Homelab",
+      "href": "fixes/#sd-card"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Power cuts detected without a UPS data port",
+      "where": "Homelab",
+      "href": "fixes/#ups"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "The build webhook died with every Jenkins restart",
+      "where": "RISE",
+      "href": "fixes/#webhook"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Sites were only blocked over IPv4",
+      "where": "lockin",
+      "href": "fixes/#ipv6"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "The CrowdSec bouncer failed on new servers",
+      "where": "RISE",
+      "href": "fixes/#bouncer"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "CrowdSec would have banned Cloudflare",
+      "where": "RISE",
+      "href": "fixes/#cloudflare"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "lockin closed my notes about Steam",
+      "where": "lockin",
+      "href": "fixes/#app-matching"
+    },
+    {
+      "date": "2026-11-25",
+      "title": "MariaDB was down for almost eight hours",
+      "where": "RISE",
+      "href": "fixes/#mariadb"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Every build failed after a Java update",
+      "where": "RISE",
+      "href": "fixes/#jdk"
+    }
+  ]
+}

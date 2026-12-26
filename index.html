@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxence Joosten: infrastructure, DevOps and a homelab</title>
+<meta name="description" content="Portfolio of Maxence Joosten, IT student at HOGENT: DevOps projects, a Raspberry Pi homelab kept as code and a focus tool for the terminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Doto:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="container mast__inner">
+    <a class="wordmark" href="./" aria-label="Maxence Joosten, home">maxence joosten</a>
+    <nav aria-label="Main">
+      <ul class="mast__links">
+        <li><a href="homelab/">Homelab</a></li>
+        <li><a href="rise/">RISE</a></li>
+        <li><a href="lockin/">lockin</a></li>
+        <li><a href="fixes/">Fixes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-head">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-head">I fix it, then write it down.</h1>
+      <p class="lead">HOGENT IT student, open to a student job or a 2028 internship.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#work">See the work</a>
+        <a class="btn" href="cv/maxence-joosten-cv.pdf" download>Download CV</a>
+      </div>
+    </div>
+    <figure class="fixlog">
+      <div class="panels fixlog__panel">
+        <p class="fixlog__head">Recent fixes, written down</p>
+        <ol class="trail">
+          <!-- fixlog:start -->
+          <li class="trail__open"><a href="fixes/#power-alert"><time class="when" datetime="2026-12-26">2026-12-26</time><span class="trail__what">The power alert waits three minutes</span><span class="trail__where">Homelab</span></a>
+<pre class="trail__diff" aria-label="The change"><code><span class="ln ln--plus">ALERT_AFTER=180</span></code></pre></li>
+          <li><a href="fixes/#open-connections"><time class="when" datetime="2026-12-24">2026-12-24</time><span class="trail__what">Blocked sites kept loading after a break</span><span class="trail__where">lockin</span></a></li>
+          <li><a href="fixes/#disk-guard"><time class="when" datetime="2026-12-24">2026-12-24</time><span class="trail__what">Torrents pause before a disk fills up</span><span class="trail__where">Homelab</span></a></li>
+          <li><a href="fixes/#smart"><time class="when" datetime="2026-12-24">2026-12-24</time><span class="trail__what">Disk health alerts on my phone</span><span class="trail__where">Homelab</span></a></li>
+          <!-- fixlog:end -->
+        </ol>
+        <p class="fixlog__all"><a href="fixes/">All fixes, with the why behind them</a></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-head">
+  <div class="container">
+    <h2 id="work-head">Projects</h2>
+    <ol class="index">
+      <li class="index__row index__row--lead">
+        <div class="index__text">
+          <h3><a href="lockin/">lockin</a></h3>
+          <p>A terminal command that blocks distracting sites and keeps apps closed while you focus.</p>
+          <p class="index__meta">2026<br>On my own, in Bash</p>
+        </div>
+        <figure class="demo demo--full">
+          <div class="demo__frame" data-slot="lockin" data-kind="product" data-alt="A lockin session in the terminal: questions, sites blocked, an app closed, the countdown">
+            <img src="img/lockin-session.gif" data-still="img/lockin-still.png" data-anim="img/lockin-session.gif" width="900" height="506" alt="A lockin session: 14 domains blocked, an app closed, a 25-minute countdown" loading="lazy">
+          </div>
+          <button type="button" class="demo__toggle" data-gif-toggle aria-pressed="false">Pause</button>
+        </figure>
+      </li>
+      <li class="index__row">
+        <h3><a href="rise/">RISE, the ops side</a></h3>
+        <p>CI/CD and hardening for four servers on Azure.</p>
+        <p class="index__meta">2026 to 2027<br>HOGENT, team of four</p>
+      </li>
+      <li class="index__row">
+        <h3><a href="homelab/">Homelab as code</a></h3>
+        <p>A Raspberry Pi 5, being rebuilt as code with Ansible.</p>
+        <p class="index__meta">2023 to now<br>On my own</p>
+      </li>
+      <li class="index__row">
+        <h3><a href="https://github.com/maxence-joosten/sep25-26_g02">System Engineering Project</a></h3>
+        <p>A network built from scratch in two hours. My part: a Galera cluster.</p>
+        <p class="index__meta">2025 to 2026<br>HOGENT, team of five</p>
+      </li>
+      <li class="index__row">
+        <h3><a href="https://github.com/MaSeraphina/CyberVR">CyberVR</a></h3>
+        <p>A vulnerable lab in PowerShell, exploited with CVE-2019-15107.</p>
+        <p class="index__meta">2024 to 2025<br>HOGENT, team of three</p>
+      </li>
+    </ol>
+    <p class="work__earlier">Earlier: <a href="https://github.com/maxence-joosten/selab-2324-g77">System Engineering Lab</a>, Linux and networking, 2023 to 2024.</p>
+  </div>
+</section>
+
+<section class="tools" aria-labelledby="tools-head">
+  <div class="container tools__inner">
+    <h2 id="tools-head">Tools</h2>
+    <dl class="tools__list">
+      <div><dt>Automation</dt><dd>Ansible, Terraform and OpenTofu, Vagrant, Bash</dd></div>
+      <div><dt>Delivery</dt><dd>Jenkins, GitHub Actions, Docker, Podman</dd></div>
+      <div><dt>Platforms</dt><dd>Azure, Proxmox, VirtualBox</dd></div>
+      <div><dt>Network and security</dt><dd>Cisco, Tailscale, Caddy, CrowdSec</dd></div>
+          </dl>
+  </div>
+</section>
+
+<section class="block block--l about" aria-labelledby="about-head">
+  <div class="container about__grid">
+    <h2 id="about-head">About me</h2>
+    <p class="about__text">I like infrastructure I can throw away and rebuild from code. At school that is Jenkins and Ansible on Azure, at home a Raspberry Pi that runs the family’s films.</p>
+    <dl class="facts about__facts">
+      <div><dt>Studying</dt><dd>Applied IT at HOGENT</dd></div>
+      <div><dt>Based</dt><dd>Ghent area, on-site or remote</dd></div>
+      <div><dt>Languages</dt><dd>Dutch, French, English</dd></div>
+      <div><dt>Outside IT</dt><dd>Electric guitar and film</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="close" id="contact">
+  <div class="container close__inner">
+    <p class="close__line">Looking for an intern, or stuck on your own homelab? Write to me.</p>
+    <ul class="close__links">
+      <li><a href="mailto:maxence.joosten@hotmail.com">maxence.joosten@hotmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/maxence-joosten">LinkedIn</a></li>
+      <li><a href="https://github.com/maxence-joosten">GitHub</a></li>
+    </ul>
+    <p class="close__sign">Maxence Joosten, 2026</p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
