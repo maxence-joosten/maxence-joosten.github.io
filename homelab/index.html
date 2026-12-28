@@ -42,7 +42,7 @@
       <figure class="arch" aria-label="Diagram of the homelab: access, the Pi and its storage">
         <div class="arch__grid arch__grid--3">
           <div class="arch__col"><p class="arch__label">Way in</p><div class="arch__node"><p class="arch__name">Tailscale</p><p class="arch__sub">Remote access</p></div><div class="arch__node"><p class="arch__name">ntfy</p><p class="arch__sub">Alerts to my phone</p></div></div>
-          <div class="arch__col arch__col--main"><p class="arch__label">Raspberry Pi 5, 8&nbsp;GB</p><div class="arch__node"><p class="arch__name">Media</p><p class="arch__sub">Jellyfin, Jellyseerr, Kavita</p></div><div class="arch__node"><p class="arch__name">Downloads</p><p class="arch__sub">The arr stack, qBittorrent</p></div><div class="arch__node"><p class="arch__name">Guards</p><p class="arch__sub">UPS, disk and SMART</p></div></div>
+          <div class="arch__col arch__col--main"><p class="arch__label">Raspberry Pi 5, 8&nbsp;GB</p><div class="arch__node"><p class="arch__name">Media</p><p class="arch__sub">Jellyfin, Jellyseerr, Kavita</p></div><div class="arch__node"><p class="arch__name">Downloads</p><p class="arch__sub">The arr stack, qBittorrent</p></div><div class="arch__node"><p class="arch__name">DNS and news</p><p class="arch__sub">AdGuard Home, Miniflux</p></div><div class="arch__node"><p class="arch__name">Guards</p><p class="arch__sub">UPS, disk and SMART</p></div></div>
           <div class="arch__col"><p class="arch__label">Storage</p><div class="arch__node"><p class="arch__name">Samsung T7 SSD</p><p class="arch__sub">1.8&nbsp;TB</p></div><div class="arch__node"><p class="arch__name">Toshiba HDD</p><p class="arch__sub">1&nbsp;TB</p></div><div class="arch__node"><p class="arch__name">mergerfs pool</p><p class="arch__sub">2.0&nbsp;TB</p></div></div>
         </div>
       </figure>
@@ -55,7 +55,8 @@
     <h2 id="why-head">Why I built it</h2>
     <div class="why">
       <p>I was sick and tired of paying for a pile of streaming subscriptions that still lack basic features. Netflix has a ton of shows, but often no proper Dutch or even English subtitles, which kinda ruins anime. Now Jellyfin plays our own films and series, and Bazarr finds the subtitles.</p>
-      <p>Ad blocking was the other reason, for devices that can&rsquo;t install an adblocker themselves. Pi-hole used to do that. AdGuard Home is taking over next.</p>
+      <p>Ad blocking was the other reason, for devices that can&rsquo;t install an adblocker themselves. Pi-hole used to do that. Now AdGuard Home does it for every device on my tailnet, and it sends my DNS encrypted to Quad9, so my ISP can&rsquo;t see or block what I look up.</p>
+      <p>Belgian news sites were the next thing I got fed up with. Paywalls, ads everywhere and clickbait headlines. Miniflux pulls free sources into one reader, and I read the full articles there without the clutter.</p>
       <p>Later I added Syncthing, which syncs my course slides between my laptop and my e-reader. That way I can take notes on the slides during lectures.</p>
     </div>
   </div>
@@ -152,7 +153,7 @@
   <div class="container">
     <div class="head-split">
       <h2 id="stack-head">Services</h2>
-      <p class="lead">Eleven containers today, all behind Tailscale.</p>
+      <p class="lead">Fourteen containers today, all behind Tailscale.</p>
     </div>
     <table class="data">
       <thead><tr><th scope="col">Service</th><th scope="col">Role</th><th scope="col">Group</th></tr></thead>
@@ -164,6 +165,8 @@
         <tr><th scope="row">Prowlarr, FlareSolverr</th><td>Indexer management, with a Cloudflare solver</td><td>Downloads</td></tr>
         <tr><th scope="row">Bazarr</th><td>Subtitles</td><td>Downloads</td></tr>
         <tr><th scope="row">qBittorrent</th><td>Downloads to their own partition</td><td>Downloads</td></tr>
+        <tr><th scope="row">Miniflux</th><td>RSS reader for free news sources, with its own Postgres</td><td>Reading</td></tr>
+        <tr><th scope="row">AdGuard Home</th><td>Blocks ads and trackers for the whole tailnet, Quad9 as upstream</td><td>Network</td></tr>
         <tr><th scope="row">ntfy</th><td>Push alerts to my phone</td><td>Ops</td></tr>
         <tr><th scope="row">Portainer</th><td>Stacks, until Podman replaces it</td><td>Ops</td></tr>
       </tbody>
@@ -179,6 +182,7 @@
         <h3>Running now</h3>
         <ul class="plain">
           <li>Jellyfin, the arr stack and ntfy in Docker</li>
+          <li>AdGuard Home as DNS for every device on my tailnet</li>
           <li>Two disks pooled with mergerfs</li>
           <li>SSH keys only, Tailscale for remote access</li>
           <li>Every alert goes to ntfy</li>
