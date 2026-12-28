@@ -3,6 +3,15 @@
   "fixes": [
     {
       "date": "2026-12-28",
+      "title": "I stopped guessing port numbers on my phone",
+      "where": "Homelab",
+      "href": "fixes/#ports",
+      "plus": [
+        "href: http://pi:8096"
+      ]
+    },
+    {
+      "date": "2026-12-28",
       "title": "My ISP could read and rewrite every DNS lookup",
       "where": "Homelab",
       "href": "fixes/#dns",

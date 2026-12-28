@@ -41,7 +41,7 @@
     <div class="page-head__visual">
       <figure class="arch" aria-label="Diagram of the homelab: access, the Pi and its storage">
         <div class="arch__grid arch__grid--3">
-          <div class="arch__col"><p class="arch__label">Way in</p><div class="arch__node"><p class="arch__name">Tailscale</p><p class="arch__sub">Remote access</p></div><div class="arch__node"><p class="arch__name">ntfy</p><p class="arch__sub">Alerts to my phone</p></div></div>
+          <div class="arch__col"><p class="arch__label">Way in</p><div class="arch__node"><p class="arch__name">Tailscale</p><p class="arch__sub">Remote access</p></div><div class="arch__node"><p class="arch__name">ntfy</p><p class="arch__sub">Alerts to my phone</p></div><div class="arch__node"><p class="arch__name">Homepage</p><p class="arch__sub">One page with every service</p></div></div>
           <div class="arch__col arch__col--main"><p class="arch__label">Raspberry Pi 5, 8&nbsp;GB</p><div class="arch__node"><p class="arch__name">Media</p><p class="arch__sub">Jellyfin, Jellyseerr, Kavita</p></div><div class="arch__node"><p class="arch__name">Downloads</p><p class="arch__sub">The arr stack, qBittorrent</p></div><div class="arch__node"><p class="arch__name">DNS and news</p><p class="arch__sub">AdGuard Home, Miniflux</p></div><div class="arch__node"><p class="arch__name">Guards</p><p class="arch__sub">UPS, disk and SMART</p></div></div>
           <div class="arch__col"><p class="arch__label">Storage</p><div class="arch__node"><p class="arch__name">Samsung T7 SSD</p><p class="arch__sub">1.8&nbsp;TB</p></div><div class="arch__node"><p class="arch__name">Toshiba HDD</p><p class="arch__sub">1&nbsp;TB</p></div><div class="arch__node"><p class="arch__name">mergerfs pool</p><p class="arch__sub">2.0&nbsp;TB</p></div></div>
         </div>
@@ -153,7 +153,7 @@
   <div class="container">
     <div class="head-split">
       <h2 id="stack-head">Services</h2>
-      <p class="lead">Fourteen containers today, all behind Tailscale.</p>
+      <p class="lead">Fifteen containers today, all behind Tailscale.</p>
     </div>
     <table class="data">
       <thead><tr><th scope="col">Service</th><th scope="col">Role</th><th scope="col">Group</th></tr></thead>
@@ -167,6 +167,7 @@
         <tr><th scope="row">qBittorrent</th><td>Downloads to their own partition</td><td>Downloads</td></tr>
         <tr><th scope="row">Miniflux</th><td>RSS reader for free news sources, with its own Postgres</td><td>Reading</td></tr>
         <tr><th scope="row">AdGuard Home</th><td>Blocks ads and trackers for the whole tailnet, Quad9 as upstream</td><td>Network</td></tr>
+        <tr><th scope="row">Homepage</th><td>Start page at <code>http://pi</code> with a link to every service</td><td>Ops</td></tr>
         <tr><th scope="row">ntfy</th><td>Push alerts to my phone</td><td>Ops</td></tr>
         <tr><th scope="row">Portainer</th><td>Stacks, until Podman replaces it</td><td>Ops</td></tr>
       </tbody>

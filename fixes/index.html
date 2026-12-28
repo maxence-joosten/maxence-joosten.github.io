@@ -50,6 +50,7 @@
       <div class="panels fixlog__panel">
         <h2 id="list-head" class="fixlog__head">All fixes</h2>
         <ol class="trail trail--compact">
+          <li><a href="#ports"><time class="when" datetime="2026-12-28">2026-12-28</time><span class="trail__what">I stopped guessing port numbers on my phone</span><span class="trail__where">Homelab</span></a></li>
           <li><a href="#dns"><time class="when" datetime="2026-12-28">2026-12-28</time><span class="trail__what">My ISP could read and rewrite every DNS lookup</span><span class="trail__where">Homelab</span></a></li>
           <li><a href="#power-alert"><time class="when" datetime="2026-12-26">2026-12-26</time><span class="trail__what">The power alert waits three minutes</span><span class="trail__where">Homelab</span></a></li>
           <li><a href="#open-connections"><time class="when" datetime="2026-12-24">2026-12-24</time><span class="trail__what">Blocked sites kept loading after a break</span><span class="trail__where">lockin</span></a></li>
@@ -70,6 +71,18 @@
     </nav>
 
     <div class="journal__entries">
+
+      <article class="entry" id="ports" aria-labelledby="ports-head">
+        <p class="entry__meta"><time class="when" datetime="2026-12-28">2026-12-28</time><span>Homelab</span><a href="https://github.com/maxence-joosten/homelab/commit/b0808a5">Commit b0808a5</a></p>
+        <h2 id="ports-head">I stopped guessing port numbers on my phone</h2>
+        <p>Every service on the Pi has its own port. I reach all of them as <code>pi:port</code> through Tailscale, which is fine on my PC because the browser remembers them. On my phone I had to guess them every time, and I was sick and tired of it.</p>
+        <p>The fix is one page that knows the ports for me. Homepage runs on port 80, so plain <code>http://pi</code> opens it from any device. Each tile links to <code>http://pi:port</code> and shows whether the service answers. I left the Docker socket out on purpose, since that would give a start page root on the Pi.</p>
+        <figure class="diff">
+          <figcaption><code>config/services.yaml</code></figcaption>
+<pre tabindex="0"><code><span class="ln">- Media:</span><span class="ln ln--plus">    - Jellyfin:</span><span class="ln ln--plus">        href: http://pi:8096</span><span class="ln ln--plus">        siteMonitor: http://192.168.1.40:8096</span></code></pre>
+        </figure>
+        <p class="entry__result">One address to remember instead of thirteen. The status check uses the LAN IP, because the name <code>pi</code> doesn&rsquo;t resolve inside the container.</p>
+      </article>
 
       <article class="entry" id="dns" aria-labelledby="dns-head">
         <p class="entry__meta"><time class="when" datetime="2026-12-28">2026-12-28</time><span>Homelab</span><a href="https://github.com/maxence-joosten/homelab/commit/c54a026">Commit c54a026</a></p>
