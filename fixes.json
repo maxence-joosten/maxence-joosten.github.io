@@ -2,6 +2,19 @@
   "_readme": "Fixes written by hand. Add one here and write it up in fixes/index.html, then run: node scripts/fixlog.mjs. The newest four are shown on the home page.",
   "fixes": [
     {
+      "date": "2026-12-28",
+      "title": "My ISP could read and rewrite every DNS lookup",
+      "where": "Homelab",
+      "href": "fixes/#dns",
+      "minus": [
+        "upstream_dns: [ ISP router ]"
+      ],
+      "plus": [
+        "upstream_dns:",
+        "  - https://dns.quad9.net/dns-query"
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "The power alert waits three minutes",
       "where": "Homelab",
